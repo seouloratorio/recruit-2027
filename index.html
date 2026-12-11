@@ -24,16 +24,16 @@ body{margin:0;background:#FBF7EF}
 a{color:#7A5A1E}a:hover{color:#4A3410}
 .cta:hover{background:#A57C2E !important}
 .ghost:hover{background:rgba(138,102,35,0.1) !important}
-@media (max-width: 700px){.hero-wm{display:none}}
+@media (max-width: 700px){.hero-wm{display:none}.hero-bg{width:100% !important}.hero-inner{padding-top:calc(46vw - 40px) !important;padding-bottom:64px !important}.site-hd{padding:10px 20px !important;gap:6px !important}.site-nav{gap:4px 16px !important;font-size:14px !important}.site-nav a{padding:6px 0}.site-nav .cta{padding:8px 16px !important}}
 </style>
 </head>
 <body>
 <div style="font-family: 'Noto Sans KR', sans-serif; color: #2B2118; background: #FBF7EF; width: 100%">
 
 <header style="position: sticky; top: 0; z-index: 10; background: rgba(251,247,239,0.96); border-bottom: 1px solid #E6DAC2">
-<div style="max-width: 1160px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<div class="site-hd" style="max-width: 1160px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
 <a href="#" aria-label="서울오라토리오 맨 위로" style="display: block"><img src="images/logo.svg" alt="서울오라토리오 SEOULORATORIO" style="height: 48px; width: auto; display: block"></a>
-<nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-size: 15px; font-weight: 500">
+<nav class="site-nav" style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-size: 15px; font-weight: 500">
 <a href="#recruit" style="text-decoration: none">모집 요강</a>
 <a href="#schedule" style="text-decoration: none">2027 공연</a>
 <a href="#apply" style="text-decoration: none">지원 방법</a>
@@ -45,9 +45,9 @@ a{color:#7A5A1E}a:hover{color:#4A3410}
 </header>
 
 <section style="position: relative; overflow: hidden; background: #FBF7EF">
-<img src="images/hero-angels.webp" alt="" aria-hidden="true" style="position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: max(100%, 1100px); height: auto; display: block">
+<img src="images/hero-angels.webp" class="hero-bg" alt="" aria-hidden="true" style="position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: max(100%, 1100px); height: auto; display: block">
 <img class="hero-wm" src="images/wordmark.png" alt="SEOULORATORIO EST. 1991" style="position: absolute; top: clamp(70px, 7.5vw, 110px); right: 4.5%; width: clamp(205px, 23vw, 320px); height: auto">
-<div style="position: relative; max-width: 1160px; width: 100%; margin: 0 auto; padding: clamp(170px, 20vw, 260px) 24px 96px; box-sizing: border-box; text-align: center; color: #2B2118">
+<div class="hero-inner" style="position: relative; max-width: 1160px; width: 100%; margin: 0 auto; padding: clamp(170px, 20vw, 260px) 24px 96px; box-sizing: border-box; text-align: center; color: #2B2118">
 <p style="margin: 0 0 14px; font-family: 'Noto Serif KR', serif; font-size: clamp(16px, 1.6vw, 20px); font-weight: 700; letter-spacing: 0.04em; color: #4A3410">서울특별시 지정 전문예술단체</p>
 <h1 style="margin: 0"><img src="images/hero-title.png" alt="서울오라토리오 합창단원 모집" style="display: block; width: min(520px, 88%); height: auto; margin: 0 auto"></h1>
 <p style="margin: 36px auto 0; max-width: 780px; font-size: 18px; line-height: 1.85; color: #3F3226">서울오라토리오에서 '딕션과 창법의 본질, 음악의 원리'를 찾을 수 있습니다.<br>서울특별시 지정 전문예술단체 서울오라토리오에서 인류의 고결한 문화를 알리고,<br>바르고 건전한 문화를 이루어 나가는 일에 함께하실 합창단원을 모집합니다.<br>작곡가의 음악적 이상과 바른 연주형태를 알리는데 관심있는 분들의 많은 참여 바랍니다.</p>
