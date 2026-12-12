@@ -217,5 +217,17 @@ dots.forEach(d=>d.addEventListener('click',()=>go(+d.dataset.i)));
 start();
 }
 </script>
+<script>
+/* 담당자별 문의 번호: 주소 끝에 ?wisdom 을 붙이면 휴대폰 번호가 바뀝니다 */
+{
+const CONTACTS={wisdom:{tel:'01025657417',label:'010-2565-7417'}};
+const q=new URLSearchParams(location.search);
+const key=Object.keys(CONTACTS).find(k=>q.has(k));
+if(key){const alt=CONTACTS[key];
+ document.querySelectorAll('a[href="tel:01026836309"]').forEach(a=>{a.href='tel:'+alt.tel;const t=[...a.childNodes].reverse().find(n=>n.nodeType===3&&n.textContent.trim());if(t)t.textContent=alt.label;});
+ document.querySelectorAll('a[href^="apply.html"]').forEach(a=>{a.href='apply.html?'+key;});
+}
+}
+</script>
 </body>
 </html>

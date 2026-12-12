@@ -87,7 +87,7 @@ textarea.in{height:auto;padding:12px 14px;line-height:1.7;resize:vertical}
 <div id="done" class="card" style="display:none;margin-top:40px;text-align:center;padding:56px 32px">
 <h2 id="doneTitle" style="margin:0;font-family:'Noto Serif KR',serif;font-size:28px">지원서가 접수되었습니다</h2>
 <p id="doneMsg" style="margin:16px 0 0;font-size:17px;line-height:1.8;color:#5A4A3A"></p>
-<p style="margin:12px 0 0;font-size:15px;color:#6B5A48">문의 02-587-9277 · 010-2683-6309</p>
+<p id="contactLine" style="margin:12px 0 0;font-size:15px;color:#6B5A48">문의 02-587-9277 · 010-2683-6309</p>
 <button type="button" id="saveCopy" class="obtn" style="margin-top:28px">내 신청서 PDF 저장</button>
 </div>
 
@@ -294,6 +294,13 @@ $('#f').addEventListener('submit',async ev=>{
 });
 $('#saveCopy').addEventListener('click',()=>{if(lastPdf)download(lastPdf,lastName);});
 })();
+</script>
+<script>
+{
+const CONTACTS={wisdom:{label:'010-2565-7417'}};
+const q=new URLSearchParams(location.search);const k=Object.keys(CONTACTS).find(x=>q.has(x));const alt=k&&CONTACTS[k];
+if(alt){const e=document.getElementById('contactLine');if(e)e.textContent='문의 02-587-9277 · '+alt.label;}
+}
 </script>
 </body>
 </html>
