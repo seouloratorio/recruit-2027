@@ -130,7 +130,7 @@ textarea.in{height:auto;padding:12px 14px;line-height:1.7;resize:vertical}
 </section>
 
 <section class="card"><h2 class="ct">4. 기타 사항</h2><div class="g">
-<div><label class="lb" for="workFrom">현재 근무처 (근무 시작일)</label><input class="in" id="workFrom" name="workFrom" type="date"></div>
+<div><label class="lb" for="workFrom">현재 근무처 (근무 시작일)</label><input class="in" id="workFrom" name="workFrom" type="text" inputmode="numeric" maxlength="10" data-fmt="ymd" placeholder="예: 2009.03.02"></div>
 <div><label class="lb" for="work">근무처</label><input class="in" id="work" name="work"></div>
 <div><label class="lb" for="church">종교 (교회명)</label><input class="in" id="church" name="church"></div>
 <div><label class="lb" for="route">입단 경로</label><select class="in" id="route" name="route"><option value="">선택해 주세요</option><option>홈페이지</option><option>지인 소개</option><option>SNS</option><option>포스터·전단</option><option>공연 관람</option><option>기타</option></select></div>
@@ -189,6 +189,10 @@ $('#photo').addEventListener('change',e=>{const f=e.target.files&&e.target.files
 {const T=$('#mobile');T.setAttribute('inputmode','numeric');T.maxLength=13;
  T.addEventListener('input',()=>{const d=T.value.replace(/\D/g,'').slice(0,11);
   T.value=d.length<4?d:d.length<8?d.slice(0,3)+'-'+d.slice(3):d.length<11?d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6):d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7);});}
+/* 기간 입력: 숫자만 치면 점(.) 자동 */
+document.addEventListener('input',e=>{const t=e.target;if(!t.dataset||!t.dataset.fmt)return;
+ const n=t.dataset.fmt==='ym'?6:8,d=t.value.replace(/\D/g,'').slice(0,n);
+ t.value=d.length>6?d.slice(0,4)+'.'+d.slice(4,6)+'.'+d.slice(6):d.length>4?d.slice(0,4)+'.'+d.slice(4):d;});
 /* 주소 검색 (카카오 우편번호 서비스) */
 const modal=$('#addrModal');
 function closeAddr(){modal.style.display='none';$('#addrLayer').innerHTML='';}
@@ -213,8 +217,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.style.display
 /* 학력 행 */
 let eduCount=0;
 function eduRow(n){return '<div class="edu" data-n="'+n+'"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><span style="font-size:14px;font-weight:700;color:#8A6623">학력 '+n+'</span>'+(n>1?'<button type="button" class="rm" style="min-height:44px;border:none;background:none;color:#7A5A1E;font:inherit;font-size:14px;cursor:pointer;text-decoration:underline">삭제</button>':'')+'</div><div class="g">'+
- '<div><label class="lb" for="edu'+n+'from">기간 (시작)</label><input class="in" id="edu'+n+'from" name="edu'+n+'from" type="date"></div>'+
- '<div><label class="lb" for="edu'+n+'to">기간 (종료)</label><input class="in" id="edu'+n+'to" name="edu'+n+'to" type="month"></div>'+
+ '<div><label class="lb" for="edu'+n+'from">기간 (시작)</label><input class="in" id="edu'+n+'from" name="edu'+n+'from" type="text" inputmode="numeric" maxlength="10" data-fmt="ymd" placeholder="예: 2009.03.02"></div>'+
+ '<div><label class="lb" for="edu'+n+'to">기간 (종료)</label><input class="in" id="edu'+n+'to" name="edu'+n+'to" type="text" inputmode="numeric" maxlength="7" data-fmt="ym" placeholder="예: 2013.02"></div>'+
  '<div><label class="lb" for="edu'+n+'school">대학교</label><input class="in" id="edu'+n+'school" name="edu'+n+'school" placeholder="○○대학교"></div>'+
  '<div><label class="lb" for="edu'+n+'college">대학 / 대학원</label><input class="in" id="edu'+n+'college" name="edu'+n+'college" placeholder="음악대학, 대학원 등"></div>'+
  '<div><label class="lb" for="edu'+n+'major">학부(과)</label><input class="in" id="edu'+n+'major" name="edu'+n+'major" placeholder="성악과"></div>'+
@@ -224,8 +228,8 @@ $('#addEdu').addEventListener('click',addEdu);
 $('#eduList').addEventListener('click',e=>{if(!e.target.classList.contains('rm'))return;const last=$('#eduList').lastElementChild;if(last&&+last.dataset.n===eduCount&&e.target.closest('.edu')===last){last.remove();eduCount--;$('#addEdu').style.display='';}else{e.target.closest('.edu').querySelectorAll('input').forEach(i=>i.value='');}});
 addEdu();addEdu();
 
-const dot=s=>{if(!s)return '';const p=s.split('-');return p[0]+'. '+(+p[1])+'.'+(p[2]?' '+(+p[2])+'.':'');};
-const ymd=s=>{if(!s)return '';const p=s.split('-');return p[0]+'년 '+(+p[1])+'월'+(p[2]?' '+(+p[2])+'일':'');};
+const dot=s=>{if(!s)return '';const p=s.split(/[-.]/);return p[0]+'. '+(+p[1])+'.'+(p[2]?' '+(+p[2])+'.':'');};
+const ymd=s=>{if(!s)return '';const p=s.split(/[-.]/);return p[0]+'년 '+(+p[1])+'월'+(p[2]?' '+(+p[2])+'일':'');};
 
 function buildSheet(d){
  let edu='';
