@@ -3,8 +3,8 @@
  * 지원서 페이지가 보낸 PDF를 받아 담당자 메일로 첨부 발송합니다.
  */
 
-// 지원서를 받을 메일 주소 (테스트용. 운영 시 담당자 주소로 바꾸세요. 여러 명은 쉼표로 구분)
-const RECIPIENT = 'skysong7788@naver.com';
+// 지원서를 받을 메일 주소 (여러 명은 쉼표로 구분)
+const RECIPIENT = 'seouloratorio@seouloratorio.or.kr';
 
 // PDF 최대 크기 (바이트). Gmail 첨부 한도보다 작게 둡니다.
 const MAX_PDF_BYTES = 15 * 1024 * 1024;
