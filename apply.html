@@ -102,8 +102,8 @@ textarea.in{height:auto;padding:12px 14px;line-height:1.7;resize:vertical}
 <div><label class="lb" for="nameKo">성명 (한글)<span class="rq">*</span></label><input class="in" id="nameKo" name="nameKo" autocomplete="name"></div>
 <div><label class="lb" for="nameHanja">성명 (한자)</label><input class="in" id="nameHanja" name="nameHanja"></div>
 <div><label class="lb" for="nameEn">성명 (영문)</label><input class="in" id="nameEn" name="nameEn" placeholder="HONG GILDONG"></div>
-<div><label class="lb" for="birth">생년월일<span class="rq">*</span></label><input class="in" id="birth" name="birth" type="date"></div>
-<div><span class="lb">나이</span><p id="age" style="margin:0;height:48px;display:flex;align-items:center;font-size:16px;color:#4A3A2A">생년월일을 입력하면 자동 계산됩니다</p></div>
+<div><label class="lb" for="bInput">생년월일<span class="rq">*</span></label><input class="in" id="bInput" inputmode="numeric" autocomplete="bday" maxlength="10" placeholder="예: 1990.05.17"><input type="hidden" id="birth" name="birth"></div>
+<div><span class="lb">나이</span><p id="age" style="margin:0;height:48px;display:flex;align-items:center;font-size:16px;color:#4A3A2A">생년월일 8자리를 입력하면 자동 계산됩니다</p></div>
 <fieldset style="border:none;margin:0;padding:0"><legend class="lb">결혼</legend>
 <div style="display:flex;gap:20px;height:48px;align-items:center;font-size:16px">
 <label class="chk" style="align-items:center"><input type="radio" name="married" value="기혼" style="margin:0">기혼</label>
@@ -166,7 +166,19 @@ $('#today').textContent=todayKo;
 if(!SCRIPT_URL) $('#testmode').style.display='block';
 
 function calcAge(s){if(!s)return null;const b=new Date(s);if(isNaN(b))return null;let a=now.getFullYear()-b.getFullYear();if(now.getMonth()<b.getMonth()||(now.getMonth()===b.getMonth()&&now.getDate()<b.getDate()))a--;return a;}
-$('#birth').addEventListener('change',e=>{const a=calcAge(e.target.value);$('#age').textContent=a===null?'생년월일을 입력하면 자동 계산됩니다':('만 '+a+'세'+(a>=50?' (응모 자격: 50세 미만)':''));});
+{const pad=n=>String(n).padStart(2,'0'),fmt=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+ const minD=fmt(new Date(now.getFullYear()-50,now.getMonth(),now.getDate()+1)),maxD=fmt(now);
+ const I=$('#bInput'),B=$('#birth'),A=$('#age');
+ I.addEventListener('input',()=>{
+  const d=I.value.replace(/\D/g,'').slice(0,8);
+  I.value=d.length>6?d.slice(0,4)+'.'+d.slice(4,6)+'.'+d.slice(6):d.length>4?d.slice(0,4)+'.'+d.slice(4):d;
+  B.value='';A.style.color='';
+  if(d.length<8){A.textContent='생년월일 8자리를 입력하면 자동 계산됩니다';return;}
+  const y=+d.slice(0,4),m=+d.slice(4,6),dd=+d.slice(6),t=new Date(y,m-1,dd);
+  if(t.getFullYear()!==y||t.getMonth()!==m-1||t.getDate()!==dd){A.textContent='날짜를 다시 확인해 주세요';A.style.color='#B4442A';return;}
+  const v=d.slice(0,4)+'-'+d.slice(4,6)+'-'+d.slice(6);
+  if(v<minD||v>maxD){A.textContent='만 50세 미만만 지원할 수 있습니다';A.style.color='#B4442A';return;}
+  B.value=v;A.textContent='만 '+calcAge(v)+'세';});}
 
 /* 사진: 용량을 줄여 데이터 URL로 보관 */
 let photoData='';
