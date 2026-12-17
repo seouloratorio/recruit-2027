@@ -38,7 +38,7 @@ h1{margin:0;font-family:'Noto Serif KR',serif;font-weight:900;font-size:clamp(26
 form{margin-top:40px;display:flex;flex-direction:column;gap:24px}
 .card{background:#fff;border:1px solid #E6DAC2;border-radius:16px;padding:32px}
 .ct{margin:0 0 24px;font-family:'Noto Serif KR',serif;font-size:22px}
-.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px 20px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:16px 20px}
 .full{grid-column:1/-1}
 .lb{display:block;font-size:14px;font-weight:700;color:#4A3A2A;margin-bottom:6px}
 .rq{color:#B4442A;margin-left:2px}
@@ -70,6 +70,10 @@ textarea.in{height:auto;padding:12px 14px;line-height:1.7;resize:vertical}
 #sheet .pic img{width:113px;height:151px;object-fit:cover;display:block}
 #sheet .pre{white-space:pre-wrap;line-height:1.6;vertical-align:top}
 #sheet .sign{margin-top:18px;text-align:center;font-size:14px;line-height:2}
+
+body{word-break:keep-all;overflow-wrap:break-word}
+
+.m-br{display:none}@media (max-width: 700px){.m-br{display:inline}}
 </style>
 </head>
 <body>
@@ -80,7 +84,7 @@ textarea.in{height:auto;padding:12px 14px;line-height:1.7;resize:vertical}
 
 <main class="wrap">
 <p style="margin:0 0 8px;font-size:15px;font-weight:500;letter-spacing:.1em;color:#8A6623">서울특별시 지정 전문예술단체</p>
-<h1>서울오라토리오 합창단 지원 신청서</h1>
+<h1>서울오라토리오 합창단 <br class="m-br">지원 신청서</h1>
 <p class="lead"><span style="color:#B4442A;font-weight:700">*</span> 표시는 필수 항목입니다. 응모 자격: 일반인, 전공자 누구나 (50세 미만)</p>
 <p id="testmode" class="alert" style="display:none;background:#FFF6DD;border:1px solid #E9CF95;color:#6B4E10">테스트 모드: 전송 주소(SCRIPT_URL)가 설정되지 않아 제출 시 PDF 다운로드만 됩니다.</p>
 
@@ -139,7 +143,7 @@ textarea.in{height:auto;padding:12px 14px;line-height:1.7;resize:vertical}
 
 <section class="card"><h2 class="ct">5. 확인 및 제출</h2>
 <div style="display:flex;flex-direction:column;gap:14px">
-<label class="chk"><input type="checkbox" name="agreePrivacy"><span>개인정보 수집·이용에 동의합니다.<span class="rq">*</span><br><span style="font-size:14px;color:#6B5A48">수집 항목: 성명, 생년월일, 연락처, 주소, 학력, 경력 등 신청서 기재 내용 · 이용 목적: 합창단원 선발 및 연락 · 보유 기간: [보유 기간 입력]</span></span></label>
+<label class="chk"><input type="checkbox" name="agreePrivacy"><span>개인정보 수집·이용에 동의합니다.<span class="rq">*</span><br><span style="font-size:14px;color:#6B5A48">수집 항목: 성명, 생년월일, 연락처, 주소, 학력, 경력 등 신청서 기재 내용 · 이용 목적: 합창단원 선발 및 연락 · 보유 기간: 선발 종료 후 6개월 (합격자는 단원 활동 기간 동안) · 동의를 거부할 수 있으나, 거부 시 지원이 제한됩니다.</span></span></label>
 <label class="chk"><input type="checkbox" name="agreeApply"><span>위와 같이 소정의 서류를 갖추어 서울오라토리오 합창단에 지원합니다.<span class="rq">*</span></span></label>
 <p style="margin:8px 0 0;font-size:15px;color:#5A4A3A">신청일 <span id="today"></span> · 지원자 서명은 입력하신 성명으로 대신합니다.</p>
 </div>
