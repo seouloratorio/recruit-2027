@@ -74,6 +74,8 @@ textarea.in{height:auto;padding:12px 14px;line-height:1.7;resize:vertical}
 body{word-break:keep-all;overflow-wrap:break-word}
 
 .m-br{display:none}@media (max-width: 700px){.m-br{display:inline}}
+
+.pc-dot{display:none}@media (max-width: 700px){.pc-br{display:none}.pc-dot{display:inline}}
 </style>
 </head>
 <body>
@@ -143,7 +145,7 @@ body{word-break:keep-all;overflow-wrap:break-word}
 
 <section class="card"><h2 class="ct">5. 확인 및 제출</h2>
 <div style="display:flex;flex-direction:column;gap:14px">
-<label class="chk"><input type="checkbox" name="agreePrivacy"><span>개인정보 수집·이용에 동의합니다.<span class="rq">*</span><br><span style="font-size:14px;color:#6B5A48">수집 항목: 성명, 생년월일, 연락처, 주소, 학력, 경력 등 신청서 기재 내용 · 이용 목적: 합창단원 선발 및 연락 · 보유 기간: 선발 종료 후 6개월 (합격자는 단원 활동 기간 동안) · 동의를 거부할 수 있으나, 거부 시 지원이 제한됩니다.</span></span></label>
+<label class="chk"><input type="checkbox" name="agreePrivacy"><span>개인정보 수집·이용에 동의합니다.<span class="rq">*</span><br><span style="font-size:14px;color:#6B5A48">수집 항목: 성명, 생년월일, 연락처, 주소, 학력, 경력 등 신청서 기재 내용 · 이용 목적: 합창단원 선발 및 연락<span class="pc-dot"> · </span><br class="pc-br">보유 기간: 선발 종료 후 6개월 (합격자는 단원 활동 기간 동안) · 동의를 거부할 수 있으나, 거부 시 지원이 제한됩니다.</span></span></label>
 <label class="chk"><input type="checkbox" name="agreeApply"><span>위와 같이 소정의 서류를 갖추어 서울오라토리오 합창단에 지원합니다.<span class="rq">*</span></span></label>
 <p style="margin:8px 0 0;font-size:15px;color:#5A4A3A">신청일 <span id="today"></span> · 지원자 서명은 입력하신 성명으로 대신합니다.</p>
 </div>
